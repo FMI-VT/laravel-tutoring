@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens via CSS variables */
+@layer base {
+  :root {
+    /* Colors as RGB triplets for opacity support */
+    --color-primary: 37 99 235; /* blue-600 */
+    --color-primary-600: 37 99 235;
+    --color-on-primary: 255 255 255;
+
+    --color-surface: 255 255 255;
+    --color-on-surface: 17 24 39; /* gray-900 */
+    --color-muted: 107 114 128; /* gray-500 */
+    --color-ring: 59 130 246; /* ring color */
+    --color-border: 229 231 235; /* gray-200 */
+
+    --color-success: 34 197 94;  /* green-500 */
+    --color-warning: 245 158 11; /* amber-500 */
+    --color-danger: 239 68 68;   /* red-500 */
+    --color-info: 59 130 246;    /* blue-500 */
+  }
+
+  .dark {
+    --color-primary: 59 130 246; /* blue-500 */
+    --color-primary-600: 37 99 235;
+    --color-on-primary: 255 255 255;
+
+    --color-surface: 17 24 39;  /* gray-900 */
+    --color-on-surface: 243 244 246; /* gray-100 */
+    --color-muted: 156 163 175; /* gray-400 */
+    --color-ring: 59 130 246;
+    --color-border: 55 65 81; /* gray-700 */
+
+    --color-success: 34 197 94;
+    --color-warning: 245 158 11;
+    --color-danger: 239 68 68;
+    --color-info: 96 165 250; /* blue-400 */
+  }
+
+  html, body {
+    @apply bg-surface text-surface-foreground;
+  }
+
+  h1 { @apply text-3xl font-semibold tracking-tight; }
+  h2 { @apply text-2xl font-semibold tracking-tight; }
+  h3 { @apply text-xl font-semibold; }
+  p { @apply leading-7; }
+}
+
+/* Reusable UI primitives */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-surface-ring disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-brand-foreground hover:bg-brand-muted;
+  }
+  .btn-secondary {
+    @apply btn bg-surface text-surface-foreground border border-surface-border hover:bg-gray-50 dark:hover:bg-gray-800;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:opacity-90;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border border-surface-border px-2 py-0.5 text-xs font-medium text-surface-foreground bg-gray-50 dark:bg-gray-800;
+  }
+  .badge-brand { @apply bg-brand/10 text-brand border-transparent; }
+  .badge-success { @apply bg-success/10 text-success border-transparent; }
+  .badge-warning { @apply bg-warning/10 text-warning border-transparent; }
+  .badge-danger { @apply bg-danger/10 text-danger border-transparent; }
+  .badge-info { @apply bg-info/10 text-info border-transparent; }
+
+  .card {
+    @apply rounded-xl border border-surface-border bg-surface shadow-card;
+  }
+  .card-body { @apply p-6; }
+  .card-header { @apply px-6 py-4 border-b border-surface-border; }
+  .card-footer { @apply px-6 py-3 border-t border-surface-border bg-gray-50 dark:bg-gray-800; }
+
+  .alert {
+    @apply rounded-md p-4 border flex gap-2 items-start;
+  }
+  .alert-success { @apply alert border-green-200 bg-green-50 text-green-800 dark:border-green-900/60 dark:bg-green-900/20 dark:text-green-300; }
+  .alert-danger { @apply alert border-red-200 bg-red-50 text-red-800 dark:border-red-900/60 dark:bg-red-900/20 dark:text-red-300; }
+  .alert-warning { @apply alert border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/60 dark:bg-amber-900/20 dark:text-amber-300; }
+  .alert-info { @apply alert border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-900/60 dark:bg-blue-900/20 dark:text-blue-300; }
+}
